@@ -1,0 +1,46 @@
+# WICHTIG – Silescrow Cup
+
+Diese Datei liest jeder Claude-Account **vor jeder Arbeit** an Silescrow Cup – und trägt danach unter „Zuletzt gemacht“ ein, was er gemacht hat.
+
+## Regeln für BEIDE Claude-Accounts (gilt für alle Spiele von Erdal / GitHub „Silescrow“)
+Erdal arbeitet gleichzeitig mit **zwei Claude-Pro-Accounts** an seinen Spielen. Ihr arbeitet zusammen – diese Datei ist euer gemeinsames Gedächtnis. Mit Erdal immer **Deutsch** reden.
+
+**Aufbau – jedes Spiel hat zwei Repos (Siles Empire zusätzlich eine PC-Fassung):**
+- **Spiel-Repo** (Name + „Github“, z. B. SilesmonGithub): Version zum Spielen über GitHub Pages `https://silescrow.github.io/[Repo-Name]/`, nur die nötigen Spieldateien, Hauptdatei immer `index.html`.
+- **Backup-Repo** (nur der Name, z. B. Silesmon): alle Dateien (Bilder, 3D-Modelle, Musik, Geräusche, Texte, Vorlagen, App-Symbole) in **genau 10 Ordnern** („01. …“ bis „10. Alle Versionen“, mit Punkt, Leerzeichen und echten Umlauten, auch Unterordner; Dateinamen mit Leerzeichen statt Unterstrichen), README.md mit Übersicht, Spielplan/Texte mit allem Beschlossenen, „10. Alle Versionen“: jede neue Version kommt dazu.
+- **PC-Fassung** (nur Siles Empire: SilesEmpireDesktop): baut per GitHub Actions die Installationsdatei (Releases), nimmt das Spiel immer aus SilesEmpireGithub, Original-Modelle 1:1 in models_hd/.
+
+**Spiele:** Siles Empire (SilesEmpireGithub + Siles-Empire + SilesEmpireDesktop) · Silesmon (SilesmonGithub + Silesmon) · Silescrow Cup (SilescrowCupGithub + Silescrow-Cup) · Siles Island (SilesIslandGithub + Siles-Island). **Spiele nie mischen.**
+
+**Arbeitsweise:**
+1. Vor jeder Änderung den **neuesten Stand aller Repos des Spiels holen**, diese Datei lesen und die aktuelle Version prüfen. **Nichts überschreiben, nichts löschen, kein Force-Push.**
+2. Hat sich kurz vorher etwas geändert (vom anderen Account), **Erdal zuerst Bescheid geben**, was neu ist.
+3. Bei jedem Update die **Version einen Schritt erhöhen** (Siles Empire und Siles Island in 0,1-Schritten, Silesmon und Silescrow Cup in 0,01-Schritten – die aktuelle Version steht unten).
+4. Bei jedem Update **beide Repos** aktualisieren: Spiel im Spiel-Repo, Backup im Backup-Repo (neue Version in „10. Alle Versionen“, README und Spielplan anpassen).
+5. **Nach jeder Arbeit unten bei „Zuletzt gemacht“ eintragen** (Datum, Uhrzeit, Version, was geändert wurde, was als Nächstes kommt) – in BEIDEN Repos des Spiels die gleiche WICHTIG.md.
+6. Ein neues Spiel bekommt von Anfang an genau diesen Aufbau.
+
+---
+
+## Entwicklungsstand Silescrow Cup (Stand 17.12.2026)
+**Aktuelle Version: V 3.57 · nächste: V 3.58** (Schritte +0.01, keine 4.x-Sprünge) · Spiel: https://silescrow.github.io/SilescrowCupGithub/
+
+Browser-Fußballspiel **11 gegen 11** (man steuert alle Feldspieler), eine große HTML-Datei (deutsch), dazu sw.js/Manifest/Icons im Spiel-Repo. Zielgruppe: Jungs um 14, später Google Play Store.
+
+**Schon im Spiel (laut bisherigen Notizen):**
+- Hauptmenü mit Spielerkarten (Gold/Silber/Bronze/Standard), eigenes **Superteam**, Packs mit Spielwährung (Crows), Verkauf höchstens 75 % vom Pack-Preis.
+- Modi: Freundschaftsspiel, **League** (Saison mit Kalender, Transferfenster), **Cup**/Champions Cup (K.-o.), **Hall of Fame**; Glücksrad nur beim allerersten Liga-Einstieg.
+- **Konto Pflicht** beim ersten Start (Firebase, E-Mail + 6-stellige PIN), Spielstand automatisch auf Handy + Cloud (☁️), Reset mit doppelter Bestätigung.
+- **Online:** Freunde (Suche, Anfragen), Einladen im Hauptmenü, Spielraum für 2–4 (Teams automatisch, auch zusammen gegen KI), nur Freundschaftsspiele; privater Raum mit Schloss.
+- Tricks (6), **Powershot**-Ring, Trainingspunkte frei an eigene Spieler (Feld „🏋 PUNKTE“), Admin-Bereich (🛡️, Geschenke/Codes, Sperren), Support-Chat.
+- Vollbild automatisch beim ersten Antippen, Vollbild-Knöpfe zur Sicherheit.
+
+**Offen / als Nächstes:** Play-Store-Vorbereitung; Währung evtl. „Scrows“; Positionen auf Karten mit Abzügen bei falscher Position; Trailer für TikTok. Vor großen Umbauten Erdal fragen; Testversionen nur als Datei schicken, nicht online stellen.
+
+## Zuletzt gemacht (neueste oben)
+- **17.12.2026** – WICHTIG.md angelegt (gemeinsame Regeln für beide Accounts). Am Spiel nichts geändert.
+- **15.12.2026** – Backup neu sortiert: 10 Ordner mit Punkt, Leerzeichen, Umlauten (z. B. „02. Hauptmenü Spielerkarten“ mit „01. Gold“ … „04. Standard“), Dateinamen mit Leerzeichen; in „10. Alle Versionen“ nur SILESCROW CUP V3.57; alter Verlauf zusammengefasst. Branch „wiederherstellung“ (alter Stand 24.10.) besteht noch – Erdal wollte ihn selbst löschen.
+- **15.11.2026 – V 3.57:** Vollbild-Knöpfe wieder da (zur Sicherheit), automatisches Vollbild bleibt.
+- 15.11.2026 – V 3.56: Einstellungsknopf im Spiel ganz rechts. V 3.55: Vollbild automatisch beim ersten Antippen.
+- 14.11.2026 – V 3.54: Privater Raum (Schloss-Knopf, nur eingeladene Freunde).
+- 05.11.2026 – V 3.52/3.53: Online-Räume (erstellen, beitreten, Freunde einladen, 4 Plätze).
