@@ -1,0 +1,18 @@
+{
+  "name": "silescrow-cup",
+  "productName": "SILESCROW CUP",
+  "version": "1.0.0",
+  "description": "SILESCROW CUP – Fußballspiel von Silescrow (PC-Fassung)",
+  "author": "Silescrow",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win dir --publish never" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "de.silescrow.cup",
+    "productName": "SILESCROW CUP",
+    "files": ["main.js", "preload.js", "package.json", "installer/icon.ico", "game/**"],
+    "compression": "normal",
+    "win": { "target": [{ "target": "dir", "arch": ["x64"] }], "icon": "installer/icon.ico" },
+    "asar": true
+  }
+}

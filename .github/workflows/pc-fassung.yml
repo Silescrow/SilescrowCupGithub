@@ -1,0 +1,75 @@
+# PC-Fassung (Windows-Installer) von SILESCROW CUP – baut sich bei jeder Spiel-Änderung automatisch.
+# Version = dieselbe wie im Spiel (SPIEL_VERSION in index.html, z. B. 'V 1.0' → „SILESCROW CUP V1.0“). Nichts extra eintragen.
+# Nach dem Hochladen werden ältere Releases gelöscht – unter „Releases“ liegt immer nur die neueste Version.
+name: PC-Fassung bauen
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pc-fassung
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - name: Spiel und PC-Dateien bereitlegen, Version aus dem Spiel übernehmen
+        shell: bash
+        run: |
+          cp -r src/PC-Fassung/. .
+          mkdir game
+          (cd src && tar --exclude=./.git --exclude=./.github --exclude=./PC-Fassung --exclude='./*.md' -cf - .) | (cd game && tar xf -)
+          rm -rf src
+          V=$(grep -aoE "SPIEL_VERSION = 'V ?[0-9.]+'" game/index.html | head -1 | grep -oE "[0-9]+\.[0-9]+")
+          [ -n "$V" ] || { echo "Version im Spiel nicht gefunden"; exit 1; }
+          node -e "const f='package.json',p=require('./'+f),v=process.argv[1].split('.');while(v.length<3)v.push('0');p.version=v.map(Number).join('.');require('fs').writeFileSync(f,JSON.stringify(p,null,2))" "$V"
+          echo "SC_VER=$V" >> $GITHUB_ENV
+          echo "Spiel und PC-Fassung: V$V"; ls -la game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
+      - name: Inno Setup bereitstellen
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          $dst = "installer\ChineseSimplified.isl"
+          $inno = "${env:ProgramFiles(x86)}\Inno Setup 6\Languages"
+          $found = @("$inno\ChineseSimplified.isl", "$inno\Unofficial\ChineseSimplified.isl") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if ($found) { Copy-Item $found $dst } else {
+            foreach ($u in @("https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl",
+                             "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl",
+                             "https://raw.githubusercontent.com/jrsoftware/issrc/is-6_4_3/Files/Languages/Unofficial/ChineseSimplified.isl")) {
+              try { Invoke-WebRequest -Uri $u -OutFile $dst -ErrorAction Stop; Write-Host "Chinesisch von $u"; break } catch { Write-Host "nicht da: $u" }
+            }
+          }
+          if (-not (Test-Path $dst)) { (Get-Content installer\setup.iss) | Where-Object { $_ -notmatch '^Name: "zh"' } | Set-Content installer\setup.iss }
+          exit 0
+      - name: Installationsfenster bauen (SILESCROW CUP Setup.exe)
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:SC_VER" "/Oout" installer\setup.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem out | Format-Table Name,@{n='MB';e={[math]::Round($_.Length/1MB)}}
+      - name: Als Release veröffentlichen, ältere Releases löschen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = $env:SC_VER
+          $tag = "pc-v$v-build${{ github.run_number }}"
+          $files = Get-ChildItem out -File | ForEach-Object { $_.FullName }
+          $notes = "SILESCROW CUP V$v - PC-Fassung (Windows), gleiche Version wie das Spiel. Tastatur, Maus und Xbox-Controller.`n`nInstallation: SILESCROW.CUP.Setup.exe herunterladen und starten."
+          gh release create $tag @files --repo "${{ github.repository }}" --title "SILESCROW CUP V$v (PC, Build ${{ github.run_number }})" --notes $notes --latest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $alt = gh release list --repo "${{ github.repository }}" --limit 100 --json tagName --jq '.[].tagName' | Where-Object { $_ -and $_ -ne $tag }
+          foreach ($t in $alt) { Write-Host "alte Version löschen: $t"; gh release delete $t --repo "${{ github.repository }}" --yes --cleanup-tag }
+          exit 0

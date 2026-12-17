@@ -24,7 +24,7 @@ Erdal arbeitet gleichzeitig mit **zwei Claude-Pro-Accounts** an seinen Spielen. 
 ---
 
 ## Entwicklungsstand Silescrow Cup (Stand 17.12.2026)
-**Aktuelle Version: V 3.57 · nächste: V 3.58** (Schritte +0.01, keine 4.x-Sprünge) · Spiel: https://silescrow.github.io/SilescrowCupGithub/
+**Aktuelle Version: V 1.0 · nächste: V 1.1** (neue Zählung seit 17.12.2026, Schritte +0.1; PC-Fassung hat immer dieselbe Version) · Spiel: https://silescrow.github.io/SilescrowCupGithub/
 
 Browser-Fußballspiel **11 gegen 11** (man steuert alle Feldspieler), eine große HTML-Datei (deutsch), dazu sw.js/Manifest/Icons im Spiel-Repo. Zielgruppe: Jungs um 14, später Google Play Store.
 
@@ -39,6 +39,7 @@ Browser-Fußballspiel **11 gegen 11** (man steuert alle Feldspieler), eine groß
 **Offen / als Nächstes:** Play-Store-Vorbereitung; Währung evtl. „Scrows“; Positionen auf Karten mit Abzügen bei falscher Position; Trailer für TikTok. Vor großen Umbauten Erdal fragen; Testversionen nur als Datei schicken, nicht online stellen.
 
 ## Zuletzt gemacht (neueste oben)
+- **17.12.2026, 20:00 – V1.0 (neue Zählung) + PC-Fassung + Xbox-Controller** (Erdal: „Version 1.0 bei allen, danach immer weiter“, Cup bekommt einen Windows-Installer, später Steam + Google Play). Spielstand = bisherige V3.57. Anzeige überall „V 1.0“ (SPIEL_VERSION, Titel, Badges), sc-build 202612171950. **Ab jetzt +0.1: V1.1, V1.2 …** Neu: Xbox-Controller (Skript am Ende von index.html: im Spiel → simulierte Tasten WASD/K/Space/U/Q/E/Shift/P; in Menüs gelber Zeiger, A = antippen, B = zurück/✕), Toast „🎮 Controller verbunden“. PC-Fassung liegt im Spiel-Repo: `PC-Fassung/` + `.github/workflows/pc-fassung.yml` → baut bei jedem Push `SILESCROW.CUP.Setup.exe` (Release „SILESCROW CUP V1.0 (PC, Build n)“, ältere Releases werden gelöscht). Kein eigenes Repo, keine Mods. Backup „10. Alle Versionen“: nur noch „SILESCROW CUP V1.0.html“.
 - **17.12.2026, 19:20 – Regel angepasst:** Jedes Spiel hat genau 2 Repos. Die PC-Fassung von Siles Empire liegt jetzt im Spiel-Repo SilesEmpireGithub (Ordner PC-Fassung/), SilesEmpireDesktop gibt es nicht mehr. An diesem Spiel nichts geändert.
 - **17.12.2026, 12:45 – Aufgeräumt (Wunsch von Erdal: nichts Unnötiges, nur Doppeltes und Ersetztes gelöscht, nichts für spätere Epochen):** 8 alte App-Icons gelöscht (apple-touch-icon, apple-touch-icon2, icon-…, icon2-…) – benutzt werden nur apple-touch-icon3 und icon3-…; im Backup „Verworfen 04.jpg“ (= Durchgang 05 hinten.jpg) gelöscht.
 - **17.12.2026, 12:35 – „10. Alle Versionen“: nur noch die neueste Version** (Wunsch von Erdal: weniger Dateien, die letzte Version ist die wichtigste). Regel bei allen Spielen angepasst: neue Version hochladen, die vorige dort löschen.
