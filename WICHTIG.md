@@ -8,16 +8,16 @@ Erdal arbeitet gleichzeitig mit **zwei Claude-Pro-Accounts** an seinen Spielen. 
 **Aufbau – jedes Spiel hat zwei Repos (Siles Empire zusätzlich eine PC-Fassung):**
 - **Spiel-Repo** (Name + „Github“, z. B. SilesmonGithub): Version zum Spielen über GitHub Pages `https://silescrow.github.io/[Repo-Name]/`, nur die nötigen Spieldateien, Hauptdatei immer `index.html`.
 - **Backup-Repo** (nur der Name, z. B. Silesmon): alle Dateien in **denselben 10 Ordnern bei JEDEM Spiel** (leere Ordner mit LIESMICH.md „noch leer“; Besonderes in Unterordnern; Namen mit Punkt, Leerzeichen, echten Umlauten; Dateinamen mit Leerzeichen statt Unterstrichen):
-  `01. Hauptmenü und App` · `02. Spielplan und Texte` · `03. 3D Modelle` · `04. Figuren` · `05. Bilder und Grafiken` · `06. Icons und Symbole` · `07. Musik` · `08. Geräusche und Stimmen` · `09. Alt und Reserve` · `10. Alle Versionen` (jede neue Version kommt dazu). Dazu README.md mit Übersicht und Spielplan in `02.`
+  `01. Hauptmenü und App` · `02. Spielplan und Texte` · `03. 3D Modelle` · `04. Figuren` · `05. Bilder und Grafiken` · `06. Icons und Symbole` · `07. Musik` · `08. Geräusche und Stimmen` · `09. Alt und Reserve` · `10. Alle Versionen` (**nur die neueste Version** – neue hochladen, die vorige dort löschen). Dazu README.md mit Übersicht und Spielplan in `02.`
 - **PC-Fassung** (nur Siles Empire: SilesEmpireDesktop): baut per GitHub Actions die Installationsdatei (Releases), nimmt das Spiel immer aus SilesEmpireGithub, Original-Modelle 1:1 in models_hd/.
 
 **Spiele:** Siles Empire (SilesEmpireGithub + Siles-Empire + SilesEmpireDesktop) · Silesmon (SilesmonGithub + Silesmon) · Silescrow Cup (SilescrowCupGithub + Silescrow-Cup) · Siles Island (SilesIslandGithub + Siles-Island). **Spiele nie mischen.**
 
 **Arbeitsweise:**
-1. Vor jeder Änderung den **neuesten Stand aller Repos des Spiels holen**, diese Datei lesen und die aktuelle Version prüfen. **Nichts überschreiben, nichts löschen, kein Force-Push.**
+1. Vor jeder Änderung den **neuesten Stand aller Repos des Spiels holen**, diese Datei lesen und die aktuelle Version prüfen. **Nichts überschreiben, nichts löschen, kein Force-Push.** (Einzige Ausnahme: die vorige Version in „10. Alle Versionen“.)
 2. Hat sich kurz vorher etwas geändert (vom anderen Account), **Erdal zuerst Bescheid geben**, was neu ist.
 3. Bei jedem Update die **Version einen Schritt erhöhen** (Siles Empire und Siles Island in 0,1-Schritten, Silesmon und Silescrow Cup in 0,01-Schritten – die aktuelle Version steht unten).
-4. Bei jedem Update **beide Repos** aktualisieren: Spiel im Spiel-Repo, Backup im Backup-Repo (neue Version in „10. Alle Versionen“, README und Spielplan anpassen).
+4. Bei jedem Update **beide Repos** aktualisieren: Spiel im Spiel-Repo, Backup im Backup-Repo (neue Version in „10. Alle Versionen“ hochladen und die vorige dort löschen, README und Spielplan anpassen).
 5. **Nach jeder Arbeit unten bei „Zuletzt gemacht“ eintragen** (Datum, Uhrzeit, Version, was geändert wurde, was als Nächstes kommt) – in BEIDEN Repos des Spiels die gleiche WICHTIG.md.
 6. Ein neues Spiel bekommt von Anfang an genau diesen Aufbau.
 
@@ -39,6 +39,7 @@ Browser-Fußballspiel **11 gegen 11** (man steuert alle Feldspieler), eine groß
 **Offen / als Nächstes:** Play-Store-Vorbereitung; Währung evtl. „Scrows“; Positionen auf Karten mit Abzügen bei falscher Position; Trailer für TikTok. Vor großen Umbauten Erdal fragen; Testversionen nur als Datei schicken, nicht online stellen.
 
 ## Zuletzt gemacht (neueste oben)
+- **17.12.2026, 12:35 – „10. Alle Versionen“: nur noch die neueste Version** (Wunsch von Erdal: weniger Dateien, die letzte Version ist die wichtigste). Regel bei allen Spielen angepasst: neue Version hochladen, die vorige dort löschen.
 - **17.12.2026, 12:30 – Backup auf die einheitlichen 10 Ordner umgestellt** (bei allen Spielen gleich: 01. Hauptmenü und App · 02. Spielplan und Texte · 03. 3D Modelle · 04. Figuren · 05. Bilder und Grafiken · 06. Icons und Symbole · 07. Musik · 08. Geräusche und Stimmen · 09. Alt und Reserve · 10. Alle Versionen). Dateien nur verschoben (und einige Namen mit echten Umlauten), nichts gelöscht; README-Ordnertabelle neu. Am Spiel nichts geändert.
 - **17.12.2026** – WICHTIG.md angelegt (gemeinsame Regeln für beide Accounts). Am Spiel nichts geändert.
 - **15.12.2026** – Backup neu sortiert: 10 Ordner mit Punkt, Leerzeichen, Umlauten (z. B. „02. Hauptmenü Spielerkarten“ mit „01. Gold“ … „04. Standard“), Dateinamen mit Leerzeichen; in „10. Alle Versionen“ nur SILESCROW CUP V3.57; alter Verlauf zusammengefasst. Branch „wiederherstellung“ (alter Stand 24.10.) besteht noch – Erdal wollte ihn selbst löschen.
