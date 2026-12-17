@@ -5,13 +5,13 @@ Diese Datei liest jeder Claude-Account **vor jeder Arbeit** an Silescrow Cup –
 ## Regeln für BEIDE Claude-Accounts (gilt für alle Spiele von Erdal / GitHub „Silescrow“)
 Erdal arbeitet gleichzeitig mit **zwei Claude-Pro-Accounts** an seinen Spielen. Ihr arbeitet zusammen – diese Datei ist euer gemeinsames Gedächtnis. Mit Erdal immer **Deutsch** reden.
 
-**Aufbau – jedes Spiel hat zwei Repos (Siles Empire zusätzlich eine PC-Fassung):**
+**Aufbau – jedes Spiel hat genau zwei Repos:**
 - **Spiel-Repo** (Name + „Github“, z. B. SilesmonGithub): Version zum Spielen über GitHub Pages `https://silescrow.github.io/[Repo-Name]/`, nur die nötigen Spieldateien, Hauptdatei immer `index.html`.
 - **Backup-Repo** (nur der Name, z. B. Silesmon): alle Dateien in **denselben 10 Ordnern bei JEDEM Spiel** (leere Ordner mit LIESMICH.md „noch leer“; Besonderes in Unterordnern; Namen mit Punkt, Leerzeichen, echten Umlauten; Dateinamen mit Leerzeichen statt Unterstrichen):
   `01. Hauptmenü und App` · `02. Spielplan und Texte` · `03. 3D Modelle` · `04. Figuren` · `05. Bilder und Grafiken` · `06. Icons und Symbole` · `07. Musik` · `08. Geräusche und Stimmen` · `09. Alt und Reserve` · `10. Alle Versionen` (**nur die neueste Version** – neue hochladen, die vorige dort löschen). Dazu README.md mit Übersicht und Spielplan in `02.`
-- **PC-Fassung** (nur Siles Empire: SilesEmpireDesktop): baut per GitHub Actions die Installationsdatei (Releases), nimmt das Spiel immer aus SilesEmpireGithub, Original-Modelle 1:1 in models_hd/.
+- **PC-Fassung** (nur Siles Empire): liegt seit 17.12.2026 **im Spiel-Repo SilesEmpireGithub, Ordner `PC-Fassung/`** (das Repo SilesEmpireDesktop gibt es nicht mehr). GitHub baut bei **jeder Spiel-Änderung automatisch** den Windows-Installer (`.github/workflows/pc-fassung.yml`, Releases) – **immer dieselbe Version wie das Spiel** (VER in index.html), nichts extra eintragen. Original-Modelle kommen 1:1 aus dem Backup (`PC-Fassung/hd_map.txt`). Unter Releases liegt nur das neueste. Online spielen PC und Handy zusammen, wenn die Version gleich ist.
 
-**Spiele:** Siles Empire (SilesEmpireGithub + Siles-Empire + SilesEmpireDesktop) · Silesmon (SilesmonGithub + Silesmon) · Silescrow Cup (SilescrowCupGithub + Silescrow-Cup) · Siles Island (SilesIslandGithub + Siles-Island). **Spiele nie mischen.**
+**Spiele:** Siles Empire (SilesEmpireGithub + Siles-Empire) · Silesmon (SilesmonGithub + Silesmon) · Silescrow Cup (SilescrowCupGithub + Silescrow-Cup) · Siles Island (SilesIslandGithub + Siles-Island). **Spiele nie mischen.**
 
 **Arbeitsweise:**
 1. Vor jeder Änderung den **neuesten Stand aller Repos des Spiels holen**, diese Datei lesen und die aktuelle Version prüfen. **Nichts überschreiben, nichts löschen, kein Force-Push.** (Einzige Ausnahme: die vorige Version in „10. Alle Versionen“.)
@@ -39,6 +39,7 @@ Browser-Fußballspiel **11 gegen 11** (man steuert alle Feldspieler), eine groß
 **Offen / als Nächstes:** Play-Store-Vorbereitung; Währung evtl. „Scrows“; Positionen auf Karten mit Abzügen bei falscher Position; Trailer für TikTok. Vor großen Umbauten Erdal fragen; Testversionen nur als Datei schicken, nicht online stellen.
 
 ## Zuletzt gemacht (neueste oben)
+- **17.12.2026, 19:20 – Regel angepasst:** Jedes Spiel hat genau 2 Repos. Die PC-Fassung von Siles Empire liegt jetzt im Spiel-Repo SilesEmpireGithub (Ordner PC-Fassung/), SilesEmpireDesktop gibt es nicht mehr. An diesem Spiel nichts geändert.
 - **17.12.2026, 12:45 – Aufgeräumt (Wunsch von Erdal: nichts Unnötiges, nur Doppeltes und Ersetztes gelöscht, nichts für spätere Epochen):** 8 alte App-Icons gelöscht (apple-touch-icon, apple-touch-icon2, icon-…, icon2-…) – benutzt werden nur apple-touch-icon3 und icon3-…; im Backup „Verworfen 04.jpg“ (= Durchgang 05 hinten.jpg) gelöscht.
 - **17.12.2026, 12:35 – „10. Alle Versionen“: nur noch die neueste Version** (Wunsch von Erdal: weniger Dateien, die letzte Version ist die wichtigste). Regel bei allen Spielen angepasst: neue Version hochladen, die vorige dort löschen.
 - **17.12.2026, 12:30 – Backup auf die einheitlichen 10 Ordner umgestellt** (bei allen Spielen gleich: 01. Hauptmenü und App · 02. Spielplan und Texte · 03. 3D Modelle · 04. Figuren · 05. Bilder und Grafiken · 06. Icons und Symbole · 07. Musik · 08. Geräusche und Stimmen · 09. Alt und Reserve · 10. Alle Versionen). Dateien nur verschoben (und einige Namen mit echten Umlauten), nichts gelöscht; README-Ordnertabelle neu. Am Spiel nichts geändert.
