@@ -39,6 +39,7 @@ Browser-Fußballspiel **11 gegen 11** (man steuert alle Feldspieler), eine groß
 **Offen / als Nächstes:** Play-Store-Vorbereitung; Währung evtl. „Scrows“; Positionen auf Karten mit Abzügen bei falscher Position; Trailer für TikTok. Vor großen Umbauten Erdal fragen; Testversionen nur als Datei schicken, nicht online stellen.
 
 ## Zuletzt gemacht (neueste oben)
+- **17.12.2026, 12:45 – Aufgeräumt (Wunsch von Erdal: nichts Unnötiges, nur Doppeltes und Ersetztes gelöscht, nichts für spätere Epochen):** 8 alte App-Icons gelöscht (apple-touch-icon, apple-touch-icon2, icon-…, icon2-…) – benutzt werden nur apple-touch-icon3 und icon3-…; im Backup „Verworfen 04.jpg“ (= Durchgang 05 hinten.jpg) gelöscht.
 - **17.12.2026, 12:35 – „10. Alle Versionen“: nur noch die neueste Version** (Wunsch von Erdal: weniger Dateien, die letzte Version ist die wichtigste). Regel bei allen Spielen angepasst: neue Version hochladen, die vorige dort löschen.
 - **17.12.2026, 12:30 – Backup auf die einheitlichen 10 Ordner umgestellt** (bei allen Spielen gleich: 01. Hauptmenü und App · 02. Spielplan und Texte · 03. 3D Modelle · 04. Figuren · 05. Bilder und Grafiken · 06. Icons und Symbole · 07. Musik · 08. Geräusche und Stimmen · 09. Alt und Reserve · 10. Alle Versionen). Dateien nur verschoben (und einige Namen mit echten Umlauten), nichts gelöscht; README-Ordnertabelle neu. Am Spiel nichts geändert.
 - **17.12.2026** – WICHTIG.md angelegt (gemeinsame Regeln für beide Accounts). Am Spiel nichts geändert.
